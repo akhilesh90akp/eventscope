@@ -9,6 +9,7 @@
 import React, { useState, useEffect } from 'react';
 import AuthBackground from '../components/AuthBackground';
 import AnimatedLogo from '../components/AnimatedLogo';
+import { APP_NAME } from '../utils/helpers';
 import { signInWithPopup, GoogleAuthProvider, browserPopupRedirectResolver } from 'firebase/auth';
 import { auth } from '../firebase';
 import InstallButton from '../components/InstallButton';
@@ -74,7 +75,8 @@ export default function Login() {
     <div className="relative isolate min-h-[100dvh] bg-bb-sidebar flex flex-col items-center justify-center p-4">
       <AuthBackground />
       {/* Brand logo sits on the purple background (it's white, so it can't go on the white card) */}
-      <AnimatedLogo className="h-28 w-auto mb-10" />
+      <AnimatedLogo className="h-28 w-auto mb-3" />
+      <p className="mb-10 text-[13px] font-semibold tracking-[0.35em] uppercase text-[#e3ca7c]" aria-label={APP_NAME}>Studio</p>
 
       <div className="w-full max-w-sm bg-white rounded-2xl shadow-2xl p-8 text-center">
         <h1 className="text-xl font-bold text-gray-900 mb-1">Welcome</h1>

@@ -23,7 +23,7 @@ import { useApp } from '../context/AppContext';
 import { useConfirm } from './useConfirm';
 import { PlanNotice } from './NoticeBar';
 import { PlanTag } from './UpgradeCard';
-import { countByStatus } from '../utils/helpers';
+import { countByStatus, APP_NAME } from '../utils/helpers';
 import { PLAN_INTEREST_KEY, cleanInterest } from '../utils/billing';
 import { useTyping } from './useTyping';
 import PhoneHeader, { PhoneHeaderProvider } from './PhoneHeader';
@@ -138,7 +138,7 @@ function NavPanel({ items, counts, companyName, roleLabel, onLogout, canUse }) {
             <LogOut size={18} />
           </button>
         </div>
-        <p className="text-[9px] text-bb-sidebar-muted/50 text-center mt-2 tracking-wide">EventScope v1.0</p>
+        <p className="text-[9px] text-bb-sidebar-muted/50 text-center mt-2 tracking-wide">{APP_NAME} v1.0</p>
       </div>
     </>
   );

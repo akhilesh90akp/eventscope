@@ -8,6 +8,13 @@
  */
 
 // ============================================================
+// CONSTANTS
+// ============================================================
+
+/** The app's name, as people see it (tab titles, sign-in, sidebar). EventScope Corporate is the other app. */
+export const APP_NAME = 'EventScope Studio';
+
+// ============================================================
 // FORMATTING
 // ============================================================
 

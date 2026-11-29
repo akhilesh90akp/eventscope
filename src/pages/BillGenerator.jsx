@@ -27,7 +27,7 @@ import { useApp } from '../context/AppContext';
 import Button from '../components/Button';
 import PdfButton from '../components/PdfButton';
 import DaysCell from '../components/DaysCell';
-import { formatRupees, formatCurrency, formatDateReadable, calcGST, roundOff, nextInvoiceNo, waLink, buildLineEntries, computeSectionTotal, getEventSections, functionDateText, itemDays, lineAmount, usesDays, getEventBill, cleanGstin } from '../utils/helpers';
+import { APP_NAME, formatRupees, formatCurrency, formatDateReadable, calcGST, roundOff, nextInvoiceNo, waLink, buildLineEntries, computeSectionTotal, getEventSections, functionDateText, itemDays, lineAmount, usesDays, getEventBill, cleanGstin } from '../utils/helpers';
 import { DEFAULT_SAC_CODE } from '../constants/data';
 import { Printer, MessageSquare, Save } from 'lucide-react';
 import { docBrandColor, showsEventScopeMark } from '../utils/billing';
@@ -246,7 +246,7 @@ export default function BillGenerator() {
   const handlePrint = () => {
     document.title = docTitle();
     window.print();
-    document.title = 'EventScope';
+    document.title = APP_NAME;
   };
 
   /** Generates a formatted WhatsApp message with invoice details */

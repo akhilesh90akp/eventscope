@@ -61,7 +61,7 @@ import {
   formatCurrency, formatDateReadable, calcGST, waLink,
   buildLineEntries, flattenLineEntries, computeSectionTotal,
   functionDays, functionEnd, functionDateText, itemDays, lineAmount, usesDays, parseDiscount, formatRupees,
-  stableJson,
+  stableJson, APP_NAME,
 } from '../utils/helpers';
 import {
   MessageSquare, Plus, Save, BookmarkPlus,
@@ -947,7 +947,7 @@ export default function QuotationGenerator() {
   const handlePrint = () => {
     document.title = docTitle();
     window.print();
-    document.title = 'EventScope';
+    document.title = APP_NAME;
   };
 
   /** Generates a formatted WhatsApp message with quotation details */

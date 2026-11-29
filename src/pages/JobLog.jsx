@@ -21,7 +21,7 @@
 // ============================================================
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
-import { getEventBill, computeEventFinancials, parseMoneyExpr, validateMoneyInput, formatDateRange, functionEnd } from '../utils/helpers';
+import { APP_NAME, getEventBill, computeEventFinancials, parseMoneyExpr, validateMoneyInput, formatDateRange, functionEnd } from '../utils/helpers';
 import { exportJobLogToExcel, readJobLogFromExcel } from '../utils/jobLogExcel';
 import { Download, Upload, Loader2, AlertTriangle, MapPin, ArrowLeft } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
@@ -145,7 +145,7 @@ function JobLogGrid() {
 
   // Tab title, so the Job Log tab is easy to find among browser tabs
   useEffect(() => {
-    document.title = `Job Log${companyName ? ' · ' + companyName : ''} — EventScope`;
+    document.title = `Job Log${companyName ? ' · ' + companyName : ''} — ${APP_NAME}`;
   }, [companyName]);
 
   // ------------------------------------------------------------

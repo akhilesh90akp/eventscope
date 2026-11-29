@@ -35,7 +35,7 @@ import Button from '../components/Button';
 import PdfButton from '../components/PdfButton';
 import ContractDocument from '../components/ContractDocument';
 import { buildContract, nextAgreementNo } from '../utils/contract';
-import { formatRupees, formatDateReadable } from '../utils/helpers';
+import { APP_NAME, formatRupees, formatDateReadable } from '../utils/helpers';
 import { PAYMENT_MODES } from '../constants/contract';
 import { Printer, Save } from 'lucide-react';
 import { showsEventScopeMark } from '../utils/billing';
@@ -159,7 +159,7 @@ export default function ContractGenerator() {
   const handlePrint = () => {
     document.title = docTitle;
     window.print();
-    document.title = 'EventScope';
+    document.title = APP_NAME;
   };
 
   // ------------------------------------------------------------

@@ -25,7 +25,7 @@ import { useApp } from '../context/AppContext';
 import Card from '../components/Card';
 import Badge from '../components/Badge';
 import PdfButton from '../components/PdfButton';
-import { formatCurrency, formatRupees, formatDateReadable, formatDateRange, functionEnd, getActiveDate, getEventRevenue, computeEventFinancials, openJobLog } from '../utils/helpers';
+import { APP_NAME, formatCurrency, formatRupees, formatDateReadable, formatDateRange, functionEnd, getActiveDate, getEventRevenue, computeEventFinancials, openJobLog } from '../utils/helpers';
 import { fyStart, fyLabel, purchasesBetween, purchaseTotal } from '../utils/purchases';
 import { periodStaffCosts } from '../utils/daySheetView';
 import { isoDate } from '../utils/calendar';
@@ -245,7 +245,7 @@ export default function Reports() {
       window.print();
       setTimeout(() => {
         if (printEl) printEl.style.display = 'none';
-        document.title = 'EventScope';
+        document.title = APP_NAME;
       }, 500);
     }, 100);
   };
