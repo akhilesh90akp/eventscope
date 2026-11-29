@@ -221,7 +221,7 @@ function RevisionTable({ rev, sections, current }) {
 export function QuoteRevisionsLaptop({ revisions = [], currentTotal, revisedLabel, onToggleRevised, onRestore, onClose, locked = false, sections = [], current = {} }) {
   const [openId, setOpenId] = useState(null);
   return (
-    <DialogShell title="Quote versions" sub="Fit to budget and Restore keep the old prices here." onClose={onClose} testId="revisions-sheet"
+    <DialogShell title="Quote versions" sub="Versions you saved, and the old prices from Fit to budget and Restore." onClose={onClose} testId="revisions-sheet"
       footer={
         <div className="flex items-center gap-3">
           <label className="flex items-center gap-2.5 text-[13.5px] cursor-pointer flex-1">
@@ -236,7 +236,7 @@ export function QuoteRevisionsLaptop({ revisions = [], currentTotal, revisedLabe
           <p className="flex-1 font-bold text-[16px]">Now <span className="ml-1.5 text-[11.5px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Current</span></p>
           <b className="text-[18px] tabular-nums">{formatRupees(currentTotal)}</b>
         </div>
-        {revisions.length === 0 && <p className="py-6 text-center text-gray-600">No earlier versions yet. Fit to budget saves one.</p>}
+        {revisions.length === 0 && <p className="py-6 text-center text-gray-600">No versions yet. Choose More → Save this version to keep today’s prices.</p>}
         {revisions.map((r, i) => {
           const open = openId === r.id;
           return (

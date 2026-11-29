@@ -12,7 +12,8 @@
  * Locked lines keep their price; the others come down more to make up.
  *
  * Revisions: a snapshot of the quote's prices taken before Fit to budget or a
- * restore, kept on the event (event.quoteRevisions, newest first, max 10).
+ * restore, or when the user picks More → Save this version; kept on the event
+ * (event.quoteRevisions, newest first, max 10).
  * Covered by tests/quoteFit.test.mjs.
  */
 
@@ -140,3 +141,13 @@ export function makeRevision({ itemPrices, bundles, hidePrices, finalAmounts, qu
 
 /** Newest first, at most MAX_REVISIONS */
 export const addRevision = (list = [], rev) => [rev, ...(list || [])].slice(0, MAX_REVISIONS);
+
+/** Same prices as an existing version? (Save this version then says "already saved" instead of adding a copy) */
+export const isSavedAlready = (list = [], rev) => {
+  // Keys sorted: versions read back from Firestore may list their keys in another order
+  const sorted = (v) => (Array.isArray(v) ? v.map(sorted)
+    : v && typeof v === 'object' ? Object.keys(v).sort().reduce((o, k) => { o[k] = sorted(v[k]); return o; }, {}) : v);
+  const key = (r) => JSON.stringify(sorted(r.data));
+  const k = key(rev);
+  return (list || []).some(r => r?.data && key(r) === k);
+};

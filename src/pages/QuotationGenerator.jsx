@@ -36,7 +36,8 @@
  * Save, a pinned tools row, each event as a list with a compact date band,
  * groups with their price at the end, a Subtotal line, and Price & terms;
  * the document preview below. Both have Fit to budget (FitBudgetSheet) and
- * quote versions (event.quoteRevisions, QuoteRevisionsSheet — utils/quoteFit).
+ * quote versions (event.quoteRevisions, QuoteRevisionsSheet — utils/quoteFit),
+ * including More → Save this version.
  *
  * Saving: changes auto-save about 1.5 s after you stop typing (toast "✓ Saved");
  * the Save button saves at once, or says "Already saved ✌️". Both await
@@ -63,7 +64,7 @@ import {
   stableJson,
 } from '../utils/helpers';
 import {
-  MessageSquare, Plus, Save,
+  MessageSquare, Plus, Save, BookmarkPlus,
   ChevronDown, ChevronRight, Layers, Ungroup,
 } from 'lucide-react';
 import { useConfirm } from '../components/useConfirm';
@@ -83,7 +84,7 @@ import StickyBar from '../components/StickyBar';
 import FitBudgetSheet from '../components/FitBudgetSheet';
 import QuoteRevisionsSheet from '../components/QuoteRevisionsSheet';
 import { FitBudgetLaptop, QuoteRevisionsLaptop } from '../components/QuoteDialogsLaptop';
-import { fitUnits, applyFit, makeRevision, addRevision } from '../utils/quoteFit';
+import { fitUnits, applyFit, makeRevision, addRevision, isSavedAlready, MAX_REVISIONS } from '../utils/quoteFit';
 import { copyQuoteItems, pasteQuoteItems, clipItemCount, readClip, writeClip, CLIP_EVENT } from '../utils/copyPaste';
 import { startingPrice, serviceName } from '../utils/servicePrices';
 import {
@@ -862,6 +863,17 @@ export default function QuotationGenerator() {
     showToast('Back to the old prices');
   };
 
+  /** More → Save this version: keeps today's prices under Versions (the quote itself auto-saves as usual) */
+  const saveThisVersion = () => {
+    setSheet(null);
+    if (isSuspended) { askUnlock(); return; }
+    const rev = snapshot('Saved version');
+    if (isSavedAlready(revisions, rev)) { showToast('This version is already saved'); return; }
+    const full = revisions.length >= MAX_REVISIONS;
+    setRevisions(r => addRevision(r, rev));
+    showToast(`Version saved · ${formatRupees(rev.total)}${full ? ' · the oldest was removed' : ''}`);
+  };
+
   /** Restore an earlier version (today's prices are kept as a version first) */
   const restoreRevision = async (rev) => {
     if (isSuspended) { askUnlock(); return; }
@@ -1017,7 +1029,7 @@ export default function QuotationGenerator() {
     openCategories: setCategoryModalSection,
     onFitBudget: () => setSheet('fit'), onMore: () => setSheet('options'),
     folded, setFolded, scrollTarget, flash,
-    onVersions: () => setSheet('revisions'), revisionsCount: revisions.length,
+    onVersions: () => setSheet('revisions'), revisionsCount: revisions.length, onSaveVersion: saveThisVersion,
     onSave: handleSave, saveState,
     hasPhone: !!(event.clientWhatsapp || event.clientPhone), onWhatsApp: handleWhatsApp,
     onContract: () => navigate(`/contract/${event.id}`), onPrint: handlePrint,
@@ -1472,7 +1484,8 @@ export default function QuotationGenerator() {
         <BottomSheet open onClose={() => setSheet(null)} title="More" testId="options-sheet">
           <MenuRow icon={Wand2} title="Fit to budget" sub="Bring the total to the client’s number" onClick={() => setSheet('fit')} testId="opt-fit" />
           {(event.clientWhatsapp || event.clientPhone) && <MenuRow icon={MessageSquare} title="Share on WhatsApp" sub="Message with the prices" onClick={() => { setSheet(null); handleWhatsApp(); }} testId="opt-whatsapp" />}
-          <MenuRow icon={History} title="Versions" sub={revisions.length ? `${revisions.length} earlier version${revisions.length > 1 ? 's' : ''}` : 'Fit to budget keeps the old prices here'} onClick={() => setSheet('revisions')} testId="opt-versions" />
+          <MenuRow icon={BookmarkPlus} title="Save this version" sub={`Keep these prices (${formatRupees(afterDiscount)}) under Versions`} onClick={saveThisVersion} testId="opt-save-version" />
+          <MenuRow icon={History} title="Versions" sub={revisions.length ? `${revisions.length} saved version${revisions.length > 1 ? 's' : ''}` : 'Saved versions and old prices'} onClick={() => setSheet('revisions')} testId="opt-versions" />
           {tab === 'details' && printGroups.length > 0 && (() => {
             const allFolded = printGroups.every(g => folded.has(g.id));
             return <MenuRow icon={allFolded ? ChevronsUpDown : ChevronsDownUp} title={allFolded ? 'Open all events' : 'Fold all events'}

@@ -1,7 +1,7 @@
 /**
  * QuoteRevisionsSheet — earlier versions of a quotation's prices
  *
- * Fit to budget (and Restore) keep the prices from before as a revision on
+ * More → Save this version, Fit to budget and Restore keep prices as a revision on
  * the event (event.quoteRevisions — see utils/quoteFit.js). This lists them,
  * newest first. Tapping a version (or its ⌄) opens its items and prices (with today's price
  * beside any line that has changed since); Restore puts it back and keeps
@@ -98,7 +98,7 @@ function RevisionView({ rev, sections, current }) {
 export default function QuoteRevisionsSheet({ revisions = [], currentTotal, revisedLabel, onToggleRevised, onRestore, onClose, locked = false, sections = [], current = {} }) {
   const [openId, setOpenId] = useState(null);
   return (
-    <BottomSheet open onClose={onClose} title="Quote versions" sub="Fit to budget and Restore keep the old prices here." testId="revisions-sheet">
+    <BottomSheet open onClose={onClose} title="Quote versions" sub="Versions you saved, and the old prices from Fit to budget and Restore." testId="revisions-sheet">
       <div className="divide-y divide-bb-border">
         <div className="flex items-center gap-3 py-3.5">
           <div className="flex-1">
@@ -106,7 +106,7 @@ export default function QuoteRevisionsSheet({ revisions = [], currentTotal, revi
             <p className="text-[13px] text-gray-600">{formatRupees(currentTotal)}</p>
           </div>
         </div>
-        {revisions.length === 0 && <p className="py-5 text-center text-gray-600">No earlier versions yet. Fit to budget saves one.</p>}
+        {revisions.length === 0 && <p className="py-5 text-center text-gray-600">No versions yet. Choose More → Save this version to keep today’s prices.</p>}
         {revisions.map((r, i) => {
           const open = openId === r.id;
           return (

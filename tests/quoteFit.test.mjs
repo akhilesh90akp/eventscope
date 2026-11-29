@@ -9,7 +9,7 @@
 // ============================================================
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { fitUnits, fitToBudget, applyFit, makeRevision, addRevision, MAX_REVISIONS } from '../src/utils/quoteFit.js';
+import { fitUnits, fitToBudget, applyFit, makeRevision, addRevision, isSavedAlready, MAX_REVISIONS } from '../src/utils/quoteFit.js';
 import { computeSectionTotal } from '../src/utils/helpers.js';
 
 // ============================================================
@@ -121,4 +121,18 @@ test('makeRevision / addRevision: deep copy, newest first, capped', () => {
   for (let i = 0; i < MAX_REVISIONS + 3; i++) list = addRevision(list, { id: String(i) });
   assert.equal(list.length, MAX_REVISIONS);
   assert.equal(list[0].id, String(MAX_REVISIONS + 2));
+});
+
+test('isSavedAlready: same prices are not saved twice, a price change is', () => {
+  const quote = { itemPrices, bundles, hidePrices: false, finalAmounts: {}, quoteDetails: { gstEnabled: true, gstRate: '18', validityDays: 15, discount: '' }, sectionItems: { main: ['Stage'] } };
+  const first = makeRevision(quote, 104000, 'Saved version', new Date('2026-11-29T10:00:00Z'));
+  const again = makeRevision(quote, 104000, 'Saved version', new Date('2026-11-29T10:05:00Z'));
+  assert.equal(isSavedAlready([first], again), true);
+  assert.equal(isSavedAlready([], again), false);
+  const reordered = { ...first, data: Object.fromEntries(Object.entries(first.data).reverse()) };
+  assert.equal(isSavedAlready([reordered], again), true);
+  const cheaper = makeRevision({ ...quote, itemPrices: { ...itemPrices, 'main::Stage': { ...itemPrices['main::Stage'], rate: 40000 } } }, 99000, 'Saved version');
+  assert.equal(isSavedAlready([first], cheaper), false);
+  const noGst = makeRevision({ ...quote, quoteDetails: { ...quote.quoteDetails, gstEnabled: false } }, 104000, 'Saved version');
+  assert.equal(isSavedAlready([first], noGst), false);
 });

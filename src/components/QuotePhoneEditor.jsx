@@ -6,7 +6,7 @@
  * in the purple title bar, the total / PDF / Add item in the bar at the bottom
  * (both owned by the page). This file draws what is between them:
  *   - QuoteTools: Group · Ungroup · Hide prices · More (pinned under the title
- *     bar by the page); More holds Fit to budget, WhatsApp, Versions, Fold all
+ *     bar by the page); More holds Fit to budget, WhatsApp, Save this version, Versions, Fold all
  *   - a small row: "N items have no price" (tap → jumps to it) and Fold all
  *   - one section per event (main + sub events), each with its own pale tint
  *     and a border: header rows = date block · name (Main) · venue, then item
